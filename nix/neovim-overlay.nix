@@ -26,6 +26,7 @@ let
     blink-cmp
     conform-nvim
     indent-blankline-nvim
+    gitsigns-nvim
     lz-n
     neo-tree-nvim
     nvchad-ui

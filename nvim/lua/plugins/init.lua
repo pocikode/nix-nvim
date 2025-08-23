@@ -72,6 +72,14 @@ return {
   },
 
   {
+    'gitsigns.nvim',
+    event = 'BufEnter',
+    after = function()
+      require('configs.gitsigns')
+    end,
+  },
+
+  {
     'nvim-lspconfig',
     event = 'BufEnter',
     after = function()
