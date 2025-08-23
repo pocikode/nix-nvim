@@ -1,7 +1,12 @@
 return {
   { 'plenary.nvim' },
 
-  { 'nvchad-base46' },
+  {
+    'nvchad-base46',
+    before = function()
+      require('base46').load_all_highlights()
+    end,
+  },
 
   {
     'nvchad-ui',
@@ -30,7 +35,6 @@ return {
 
   {
     'indent-blankline.nvim',
-    event = 'BufEnter',
     after = function()
       dofile(vim.g.base46_cache .. 'blankline')
 
@@ -46,16 +50,17 @@ return {
   },
 
   {
-    'neo-tree.nvim',
-    cmd = { 'Neotree' },
+    'nvim-tree.lua',
+    cmd = { 'NvimTreeToggle', 'NvimTreeFocus' },
     after = function()
-      require('configs.neo-tree')
+      require('configs.nvimtree')
     end,
   },
 
   {
     'which-key.nvim',
     cmd = { 'WhichKey' },
+    lazy = false,
     after = function()
       dofile(vim.g.base46_cache .. 'whichkey')
       require('which-key').setup {

@@ -195,11 +195,28 @@
         "type": "github"
       }
     },
+    "nvchad-base46": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1754649908,
+        "narHash": "sha256-TcRIYwUvkkCvRwegfIdOcLtrZ7Xsk9f1lySdWygSzF8=",
+        "owner": "NvChad",
+        "repo": "base46",
+        "rev": "13a8a258da6ca87ce46014084063d5b846afd3bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NvChad",
+        "repo": "base46",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
         "gen-luarc": "gen-luarc",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs_2",
+        "nvchad-base46": "nvchad-base46"
       }
     },
     "systems": {

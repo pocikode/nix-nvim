@@ -7,9 +7,9 @@ let
 
   # Use this to create a plugin from a flake input
   mkNvimPlugin =
-    src: pname:
+    src: pname: doCheck:
     pkgs.vimUtils.buildVimPlugin {
-      inherit pname src;
+      inherit pname src doCheck;
       version = src.lastModifiedDate;
     };
 
@@ -28,10 +28,10 @@ let
     indent-blankline-nvim
     gitsigns-nvim
     lz-n
-    neo-tree-nvim
     nvchad-ui
     nvim-autopairs
     nvim-lspconfig
+    nvim-tree-lua
     nvim-treesitter-context
     nvim-treesitter-textobjects
     nvim-treesitter.withAllGrammars
@@ -44,17 +44,7 @@ let
     which-key-nvim
 
     # plugins that not in nixpkgs
-    (pkgs.vimUtils.buildVimPlugin {
-      pname = "nvchad-base46";
-      src = pkgs.fetchFromGitHub {
-        owner = "NvChad";
-        repo = "base46";
-        rev = "v3.0";
-        sha256 = "sha256-TcRIYwUvkkCvRwegfIdOcLtrZ7Xsk9f1lySdWygSzF8=";
-      };
-      version = "3.0";
-      doCheck = false;
-    })
+    (mkNvimPlugin inputs.nvchad-base46 "nvchad-base46" false)
   ];
 
   extraPackages = with pkgs; [
