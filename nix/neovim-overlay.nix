@@ -23,11 +23,13 @@ let
   };
 
   all-plugins = with pkgs.vimPlugins; [
+    blink-cmp
     conform-nvim
     indent-blankline-nvim
     lz-n
     neo-tree-nvim
     nvchad-ui
+    nvim-autopairs
     nvim-lspconfig
     nvim-treesitter-context
     nvim-treesitter-textobjects
