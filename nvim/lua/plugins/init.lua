@@ -65,6 +65,13 @@ return {
   },
 
   {
+    "conform.nvim",
+    after = function()
+      require "configs.conform"
+    end
+  },
+
+  {
     "nvim-lspconfig",
     event = "BufEnter",
     after = function()

@@ -23,6 +23,7 @@ let
   };
 
   all-plugins = with pkgs.vimPlugins; [
+    conform-nvim
     indent-blankline-nvim
     lz-n
     neo-tree-nvim
@@ -54,9 +55,13 @@ let
   ];
 
   extraPackages = with pkgs; [
-    # language servers, etc.
+    # language servers
     lua-language-server
     nil
+
+    # formatters
+    nixfmt-rfc-style
+    stylua
   ];
 
   ignoreConfigRegexes = [
